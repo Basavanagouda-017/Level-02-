@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - EduLearn Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-wrapper {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .dashboard-header {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 32px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            font-size: 15px;
+            color: #718096;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .user-email {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .course-card:nth-child(1) { animation-delay: 0.1s; }
+        .course-card:nth-child(2) { animation-delay: 0.2s; }
+        .course-card:nth-child(3) { animation-delay: 0.3s; }
+        .course-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .course-instructor {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .course-duration {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .course-status {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f0fff4;
+            color: #27ae60;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 64px 32px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            color: #718096;
+            margin-bottom: 32px;
+        }
+
+        .browse-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Professional Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span class="logo-text">EduLearn Pro</span>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">My Courses</a>
+                <a href="signup.html" class="nav-link">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-wrapper">
+        <div class="dashboard-header">
+            <h1>My Courses</h1>
+            <p>View all your registered courses</p>
+            <div class="user-info" id="userInfo">
+                <!-- User info will be loaded here -->
+            </div>
+        </div>
+
+        <div id="coursesContent">
+            <!-- Courses or empty state will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EduLearn Pro</h3>
+                <p>Your gateway to professional education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Courses</h4>
+                <a href="#">All Courses</a>
+                <a href="#">Popular</a>
+                <a href="#">New Releases</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                    <a href="#" aria-label="YouTube">📺</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduLearn Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const userData = localStorage.getItem('userData');
+        
+        if (!userData) {
+            // Redirect to registration if not logged in
+            window.location.href = 'signup.html';
+        } else {
+            const data = JSON.parse(userData);
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+            const user = registeredUsers[data.email] || {};
+            
+            // Display user information
+            const userInfoDiv = document.getElementById('userInfo');
+            userInfoDiv.innerHTML = `
+                <div class="user-details">
+                    <div class="user-name">${user.fullName || data.email}</div>
+                    <div class="user-email">${data.email}</div>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            `;
+
+            // Load registered courses
+            loadRegisteredCourses(data.email);
+        }
+
+        function loadRegisteredCourses(email) {
+            const coursesContent = document.getElementById('coursesContent');
+            const registeredCourses = JSON.parse(localStorage.getItem('registeredCourses') || '{}');
+            const userCourses = registeredCourses[email] || [];
+            const allCourses = JSON.parse(localStorage.getItem('allCourses') || '[]');
+
+            if (userCourses.length === 0) {
+                coursesContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📖</div>
+                        <h2>No Courses Yet</h2>
+                        <p>You haven't registered for any courses. Browse our course catalog to get started!</p>
+                        <a href="index.html" class="browse-btn">Browse Courses</a>
+                    </div>
+                `;
+            } else {
+                const coursesHtml = userCourses.map(courseId => {
+                    const course = allCourses.find(c => c.id === courseId);
+                    if (!course) return '';
+                    return `
+                        <div class="course-card">
+                            <div class="course-icon">${course.icon}</div>
+                            <div class="course-title">${course.title}</div>
+                            <div class="course-instructor">Instructor: ${course.instructor}</div>
+                            <div class="course-meta">
+                                <span class="course-duration">⏱️ ${course.duration}</span>
+                                <span class="course-status">✓ Enrolled</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                coursesContent.innerHTML = `
+                    <div class="courses-grid">
+                        ${coursesHtml}
+                    </div>
+                `;
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+
